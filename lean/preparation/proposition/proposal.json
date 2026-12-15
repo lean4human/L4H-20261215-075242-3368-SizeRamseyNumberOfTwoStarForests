@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s,t\\ge 1$ be integers.",
+      "id": "positive-lengths",
+      "lean_fragment": "∀ (s t : ℕ), 1 ≤ s → 1 ≤ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $s,t\\ge 1$ 为整数，$n_1\\ge\\cdots\\ge n_s\\ge 1$ 和 $m_1\\ge\\cdots\\ge m_t\\ge 1$ 均为整数列。",
+      "id": "positive-antitone-demands",
+      "lean_fragment": "∀ (n : Fin s → ℕ) (m : Fin t → ℕ),\n      Antitone n → Antitone m → (∀ i, 1 ≤ n i) → (∀ j, 1 ≤ m j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The star $K_{1,a}$ has one center and $a$ leaves. Set\n$$F_1=\\bigsqcup_{i=1}^{s}K_{1,n_i},\\qquad F_2=\\bigsqcup_{j=1}^{t}K_{1,m_j},$$\nwhere the components within each forest are vertex-disjoint.",
+      "id": "star-forest-construction",
+      "lean_fragment": "private def starForest {s : ℕ} (leaves : Fin s → ℕ) :\n    SimpleGraph (Σ i : Fin s, Fin (leaves i + 1)) :=\n  SimpleGraph.fromRel (fun u v ↦\n    u.1 = v.1 ∧ (u.2.val = 0 ∨ v.2.val = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "边数 Ramsey 数 $\\widehat r(F_1,F_2)$ 是满足以下性质的有限简单图 $H$ 的最少边数。",
+      "id": "finite-host-minimum",
+      "lean_fragment": "sInf {e : ℕ | ∃ (N : ℕ) (H : SimpleGraph (Fin N)),\n    H.edgeSet.ncard = e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "任意将 $H$ 的边染成红、蓝两色，必有一个红色的 $F_1$ 副本或一个蓝色的 $F_2$ 副本。",
+      "id": "red-blue-forcing",
+      "lean_fragment": "∀ R : SimpleGraph (Fin N), R ≤ H →\n        (starForest n).IsContained R ∨ (starForest m).IsContained (H \\ R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are ordinary subgraphs and may have additional edges in the host.",
+      "id": "ordinary-copy",
+      "lean_fragment": "(starForest n).IsContained R ∨ (starForest m).IsContained (H \\ R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对下述每一对星森林，以下等式是否成立？\n\n$$\\widehat r(F_1,F_2)=\\sum_{k=2}^{s+t}\\ell_k,\\qquad",
+      "id": "exact-edge-sum",
+      "lean_fragment": "starForestSizeRamsey n m =\n          ∑ k ∈ Finset.Icc 2 (s + t),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell_k=\\max_{\\substack{1\\le i\\le s,\\ 1\\le j\\le t\\\\ i+j=k}}\\bigl(n_i+m_j-1\\bigr).",
+      "id": "diagonal-maximum",
+      "lean_fragment": "((Finset.univ : Finset (Fin s × Fin t)).filter\n              (fun p ↦ (p.1.val + 1) + (p.2.val + 1) = k)).sup\n                (fun p ↦ n p.1 + m p.2 - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f81099d22348581d24856bea46ef679769c90392",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the full equality using ordinary subgraph copies, all edge colorings of finite hosts, and the maxima along all diagonals of the two size lists.",
+      "credit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the conjecture in 1978 and proved the case of constant sizes on each side. The printed question displays strictly decreasing lists and discusses the constant case. Davoodi, Javadi, Kamranian and Raeisi explicitly state the nonincreasing formulation used here. Győri and Schelp, Davoodi and coauthors, and Chunlin You proved special cases. Ying Chen formalized the universal upper bound. Peilin Liu and Raditya Muhyidin Wijaya give full written arguments. Robert Leshner and Wijaya give full Lean proofs. The shuaoo-create project formalized Liu’s solution in JSP-000452.",
+      "motivation": "The conjecture asks for the exact number of host edges needed to force a red copy of the first star forest or a blue copy of the second. The modern formulation allows repeated star sizes and single-edge components.",
+      "statement": "Is the following equality true for every pair of star forests specified below?\n\n$$\\widehat r(F_1,F_2)=\\sum_{k=2}^{s+t}\\ell_k,\\qquad\n\\ell_k=\\max_{\\substack{1\\le i\\le s,\\ 1\\le j\\le t\\\\ i+j=k}}\\bigl(n_i+m_j-1\\bigr).$$",
+      "title": "The Burr–Erdős–Faudree–Rousseau–Schelp conjecture on the size Ramsey number of two star forests"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题以普通子图表示副本，对有限宿主的全部边染色量化，并将最少边数精确写成两侧叶数列各条反对角线最大值的总和。",
+      "credit": "Burr、Erdős、Faudree、Rousseau 和 Schelp 于 1978 年提出猜想，并证明两侧各自为等大星的情形。印本展示严格递减的序列，随后讨论等大情形。Davoodi、Javadi、Kamranian 和 Raeisi 明确写出本站采用的非增序列版本。Győri 与 Schelp、Davoodi 等人和 Chunlin You 证明了特例。Ying Chen 形式化了普遍上界。Peilin Liu 和 Raditya Muhyidin Wijaya 给出完整书面论证。Robert Leshner 和 Wijaya 给出完整 Lean 证明。shuaoo-create 项目在 JSP-000452 中形式化了 Peilin Liu 的解答。",
+      "motivation": "这个猜想要求确定保证出现第一片星森林的红色副本或第二片星森林的蓝色副本所需的最少宿主边数。现代陈述允许星大小重复，也涵盖单边星。",
+      "statement": "对下述每一对星森林，以下等式是否成立？\n\n$$\\widehat r(F_1,F_2)=\\sum_{k=2}^{s+t}\\ell_k,\\qquad\n\\ell_k=\\max_{\\substack{1\\le i\\le s,\\ 1\\le j\\le t\\\\ i+j=k}}\\bigl(n_i+m_j-1\\bigr).$$",
+      "title": "Burr–Erdős–Faudree–Rousseau–Schelp 关于两个星森林边数 Ramsey 数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-075242-3368-SizeRamseyNumberOfTwoStarForests",
+  "review_scope": {
+    "boundary_cases": "长度都为一时只剩一项。各侧常值时恢复原刊定理一。跨分量重复叶数、单边星、端点对角线和一色无边的着色均保留。",
+    "correspondence": {
+      "conclusion": "从二到两侧总长度取闭区间。每条反对角线取一基索引和为该线指标的叶数之和减一的最大值，等式断言这些最大值之和为最小宿主边数。",
+      "correspondence": "冻结稿中英文公式逐项相同。Lean 展开两项私有定义后与固定 Formal Conjectures 的大小、量词、二色副本和求和项一致；三份固定解答均为正向完整等式。",
+      "definitions": "印本第187至188页给出有限简单宿主、红蓝箭头、边数最小值和不交星拷贝。Lean 以依赖和索引分量，用保持邻接的单射表示普通子图，用红边子图及相对补集表示着色。",
+      "hypotheses": "两侧的长度各为正整数，分别以正长 Fin 类型表示。每侧叶数为项项正且非增的自然数，允许重复值及单边星。",
+      "reviewer": "site-review-FGfUTzTUTDGwsZCOAYtiypLWln0-vwVgSTsRq6p0zuI",
+      "scope": "审核对象为同一永久题号的第四版来源和冻结目标。原刊分类保留猜想。Liu 和 Wijaya 的成文解答与 Leshner、Wijaya、shuaoo-create 的固定 Lean 证明有各自的书目贡献。",
+      "source_statement": "原刊印本第194页 Questions 第一问提出任意星森林的边数公式，展示的序列用严格递减符号，随后核对两侧各自恒定情形。Davoodi 等人的猜想一点二和现代 Erdős 561 明确写成正整数非增列，本题采用该现代陈述。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib。使用有限索引与有限集、简单图的关系构造及普通子图关系、有限边数与自然数下确界。固定 Formal Conjectures 及三份证明是对照证据。",
+    "domains": "自然数表示正分量数及叶数。宿主是任意有限阶无向简单图，顶点可重标为有限序号。边计数使用无向边的集合基数。",
+    "nonvacuity": "在每条对角线取一颗有该最大值个叶子的星。从两列表头开始，每颗星至少容得下一侧当前需求的一色副本，记录该星并推进该侧。至多处理两侧总长度减一颗星就完成其中一侧，所以可行边数集合非空。",
+    "preparer": "site-publication-f81099d22348581d24856bea46ef679769c90392",
+    "reviewer": "site-review-FGfUTzTUTDGwsZCOAYtiypLWln0-vwVgSTsRq6p0zuI",
+    "source_sha256": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531",
+    "target_digest": "6f0db299e2ed2c63010b9b7e4eb43ace430638fe981af55597ada3db1b1f7378"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "P. Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "Printed p. 194, Questions, first conjecture. The asymmetric arrow and the size Ramsey number are defined in the introduction on p. 187.",
+    "path": "README.md",
+    "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the equality and proved the case of constant leaf counts on each side. Győri and Schelp, Davoodi, Javadi, Kamranian and Raeisi, and Chunlin You proved special cases. Ying Chen formalized the universal upper bound. Peilin Liu and Raditya Muhyidin Wijaya supply full written arguments. Robert Leshner and Raditya Muhyidin Wijaya supply fixed Lean proofs of the full equality.",
+    "revision": "f81099d22348581d24856bea46ef679769c90392",
+    "sha256": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531"
+  },
+  "source_digest": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531",
+  "sources": {
+    "README.md": {
+      "sha256": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def starForest {s : ℕ} (leaves : Fin s → ℕ) :\n    SimpleGraph (Σ i : Fin s, Fin (leaves i + 1)) :=\n  SimpleGraph.fromRel (fun u v ↦\n    u.1 = v.1 ∧ (u.2.val = 0 ∨ v.2.val = 0))\n\nprivate noncomputable def starForestSizeRamsey {s t : ℕ}\n    (n : Fin s → ℕ) (m : Fin t → ℕ) : ℕ :=\n  sInf {e : ℕ | ∃ (N : ℕ) (H : SimpleGraph (Fin N)),\n    H.edgeSet.ncard = e ∧\n      ∀ R : SimpleGraph (Fin N), R ≤ H →\n        (starForest n).IsContained R ∨ (starForest m).IsContained (H \\ R)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (s t : ℕ), 1 ≤ s → 1 ≤ t →\n    ∀ (n : Fin s → ℕ) (m : Fin t → ℕ),\n      Antitone n → Antitone m → (∀ i, 1 ≤ n i) → (∀ j, 1 ≤ m j) →\n        starForestSizeRamsey n m =\n          ∑ k ∈ Finset.Icc 2 (s + t),\n            ((Finset.univ : Finset (Fin s × Fin t)).filter\n              (fun p ↦ (p.1.val + 1) + (p.2.val + 1) = k)).sup\n                (fun p ↦ n p.1 + m p.2 - 1)\n",
+    "state": "preparing",
+    "target_digest": "6f0db299e2ed2c63010b9b7e4eb43ace430638fe981af55597ada3db1b1f7378"
+  },
+  "target_id": "proposition"
+}

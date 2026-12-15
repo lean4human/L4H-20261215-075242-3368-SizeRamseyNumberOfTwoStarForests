@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6f0db299e2ed2c63010b9b7e4eb43ace430638fe981af55597ada3db1b1f7378",
-      "source": {
-        "revision": "f81099d22348581d24856bea46ef679769c90392",
-        "path": "README.md",
-        "sha256": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531",
-        "authors": [
-          "S. A. Burr",
-          "P. Erdős",
-          "R. J. Faudree",
-          "C. C. Rousseau",
-          "R. H. Schelp"
-        ],
-        "locator": "Printed p. 194, Questions, first conjecture. The asymmetric arrow and the size Ramsey number are defined in the introduction on p. 187.",
-        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the equality and proved the case of constant leaf counts on each side. Győri and Schelp, Davoodi, Javadi, Kamranian and Raeisi, and Chunlin You proved special cases. Ying Chen formalized the universal upper bound. Peilin Liu and Raditya Muhyidin Wijaya supply full written arguments. Robert Leshner and Raditya Muhyidin Wijaya supply fixed Lean proofs of the full equality."
-      },
       "reading": {
         "en": {
           "statement": "Is the following equality true for every pair of star forests specified below?\n\n$$\\widehat r(F_1,F_2)=\\sum_{k=2}^{s+t}\\ell_k,\\qquad\n\\ell_k=\\max_{\\substack{1\\le i\\le s,\\ 1\\le j\\le t\\\\ i+j=k}}\\bigl(n_i+m_j-1\\bigr).$$",
@@ -39,7 +23,47 @@
           "title": "Burr–Erdős–Faudree–Rousseau–Schelp 关于两个星森林边数 Ramsey 数的猜想",
           "value": "冻结目标保留两侧任意星大小、重复大小和单边星，精确检验保证两色 Ramsey 性质所需的最少边数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度都为一时只剩一项。各侧常值时恢复原刊定理一。跨分量重复叶数、单边星、端点对角线和一色无边的着色均保留。",
+        "correspondence": {
+          "conclusion": "从二到两侧总长度取闭区间。每条反对角线取一基索引和为该线指标的叶数之和减一的最大值，等式断言这些最大值之和为最小宿主边数。",
+          "correspondence": "冻结稿中英文公式逐项相同。Lean 展开两项私有定义后与固定 Formal Conjectures 的大小、量词、二色副本和求和项一致；三份固定解答均为正向完整等式。",
+          "definitions": "印本第187至188页给出有限简单宿主、红蓝箭头、边数最小值和不交星拷贝。Lean 以依赖和索引分量，用保持邻接的单射表示普通子图，用红边子图及相对补集表示着色。",
+          "hypotheses": "两侧的长度各为正整数，分别以正长 Fin 类型表示。每侧叶数为项项正且非增的自然数，允许重复值及单边星。",
+          "reviewer": "site-review-FGfUTzTUTDGwsZCOAYtiypLWln0-vwVgSTsRq6p0zuI",
+          "scope": "审核对象为同一永久题号的第四版来源和冻结目标。原刊分类保留猜想。Liu 和 Wijaya 的成文解答与 Leshner、Wijaya、shuaoo-create 的固定 Lean 证明有各自的书目贡献。",
+          "source_statement": "原刊印本第194页 Questions 第一问提出任意星森林的边数公式，展示的序列用严格递减符号，随后核对两侧各自恒定情形。Davoodi 等人的猜想一点二和现代 Erdős 561 明确写成正整数非增列，本题采用该现代陈述。"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。使用有限索引与有限集、简单图的关系构造及普通子图关系、有限边数与自然数下确界。固定 Formal Conjectures 及三份证明是对照证据。",
+        "domains": "自然数表示正分量数及叶数。宿主是任意有限阶无向简单图，顶点可重标为有限序号。边计数使用无向边的集合基数。",
+        "evidence": {
+          "audit_sha256": "eaa6a07b9f83a12950f831c20c4285f8662271e4eebadb59794ea4cf2bced88e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6be86318baf3a3a2468f7adcd32b270c65d88b575e8bcecc67bd2c439b6b4acf"
+        },
+        "nonvacuity": "在每条对角线取一颗有该最大值个叶子的星。从两列表头开始，每颗星至少容得下一侧当前需求的一色副本，记录该星并推进该侧。至多处理两侧总长度减一颗星就完成其中一侧，所以可行边数集合非空。",
+        "preparer": "site-publication-f81099d22348581d24856bea46ef679769c90392",
+        "reviewer": "site-review-FGfUTzTUTDGwsZCOAYtiypLWln0-vwVgSTsRq6p0zuI",
+        "source_sha256": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531",
+        "target_digest": "6f0db299e2ed2c63010b9b7e4eb43ace430638fe981af55597ada3db1b1f7378"
+      },
+      "source": {
+        "authors": [
+          "S. A. Burr",
+          "P. Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Printed p. 194, Questions, first conjecture. The asymmetric arrow and the size Ramsey number are defined in the introduction on p. 187.",
+        "path": "README.md",
+        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the equality and proved the case of constant leaf counts on each side. Győri and Schelp, Davoodi, Javadi, Kamranian and Raeisi, and Chunlin You proved special cases. Ying Chen formalized the universal upper bound. Peilin Liu and Raditya Muhyidin Wijaya supply full written arguments. Robert Leshner and Raditya Muhyidin Wijaya supply fixed Lean proofs of the full equality.",
+        "revision": "f81099d22348581d24856bea46ef679769c90392",
+        "sha256": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531"
+      },
+      "state": "ready",
+      "target_digest": "6f0db299e2ed2c63010b9b7e4eb43ace430638fe981af55597ada3db1b1f7378"
     }
   }
 }
