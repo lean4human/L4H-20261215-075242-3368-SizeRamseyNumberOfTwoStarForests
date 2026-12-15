@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-075242-3368-SizeRamseyNumberOfTwoStarForests",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6f0db299e2ed2c63010b9b7e4eb43ace430638fe981af55597ada3db1b1f7378",
+      "source": {
+        "revision": "6ee6a67e3084be1f862bdfa2e82ae8f6ddfcebd7",
+        "path": "README.md",
+        "sha256": "48e1f554e97213b257174469a7914b99cac76647bc49aeb795df17f381179228",
+        "authors": [
+          "S. A. Burr",
+          "P. Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Printed p. 194, Questions, first conjecture. The asymmetric arrow and the size Ramsey number are defined in the introduction on p. 187.",
+        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp posed the equality and proved the case of constant leaf counts on each side. Győri and Schelp, Davoodi, Javadi, Kamranian and Raeisi, and Chunlin You proved special cases. Ying Chen formalized the universal upper bound. Peilin Liu and Raditya Muhyidin Wijaya supply full written arguments. Robert Leshner and Raditya Muhyidin Wijaya supply fixed Lean proofs of the full equality."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the following equality true for every pair of star forests specified below?\n\n$$\\widehat r(F_1,F_2)=\\sum_{k=2}^{s+t}\\ell_k,\\qquad\n\\ell_k=\\max_{\\substack{1\\le i\\le s,\\ 1\\le j\\le t\\\\ i+j=k}}\\bigl(n_i+m_j-1\\bigr).$$",
+          "title": "The Burr–Erdős–Faudree–Rousseau–Schelp conjecture on the size Ramsey number of two star forests",
+          "value": "The target tests the exact edge minimum for arbitrary unequal star sizes on the two sides, including repeated sizes and single-edge stars."
+        },
+        "zh": {
+          "statement": "对下述每一对星森林，以下等式是否成立？\n\n$$\\widehat r(F_1,F_2)=\\sum_{k=2}^{s+t}\\ell_k,\\qquad\n\\ell_k=\\max_{\\substack{1\\le i\\le s,\\ 1\\le j\\le t\\\\ i+j=k}}\\bigl(n_i+m_j-1\\bigr).$$",
+          "title": "Burr–Erdős–Faudree–Rousseau–Schelp 关于两个星森林边数 Ramsey 数的猜想",
+          "value": "冻结目标保留两侧任意星大小、重复大小和单边星，精确检验保证两色 Ramsey 性质所需的最少边数。"
+        }
+      }
+    }
+  }
 }
