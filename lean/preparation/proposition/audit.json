@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一侧只有一个分量时仍在范围内，两侧都只有一个分量也保留。",
+      "clause": "positive-lengths",
+      "conclusion": "目标覆盖每对正分量数，而后对该长度的叶数列量化。",
+      "definitions": "正整数可无损表示为满足下界一的自然数，并据此构造索引类型。",
+      "dependencies": "有限索引 Fin 的元素个数等于对应自然数，且由正性保证有元素。",
+      "hypotheses": "两侧各有至少一个分量，允许两侧分量数不同。",
+      "nonvacuity": "取两边长度均为一且叶数均为一，满足全部输入前提。",
+      "quantifiers": "两侧分量数分别任取自然数，各自有独立下界一。",
+      "scope_and_credit": "原刊第194页的两个并集分别从一开始计数，Davoodi 等人的猜想一点二沿用这两个长度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "保留混合重数、全等叶数和单边星，长度一的非增条件自动成立。",
+      "clause": "positive-antitone-demands",
+      "conclusion": "等式适用于每对正整数非增列，也适用于原刊展示的严格递减列。",
+      "definitions": "有限全序上的 Antitone 等价于各相邻项非增，允许有相同叶数。",
+      "dependencies": "Fin 的顺序是索引自然值的顺序，转为一基后同样保持顺序。",
+      "hypotheses": "非增与正性各自施加于两侧，完全没有跨侧比较或大小上限。",
+      "nonvacuity": "任取正长度均可取常值一的叶数列，两侧前提可同时满足。",
+      "quantifiers": "分别量化两个有限索引到自然数的所有函数，逐项检查正性。",
+      "scope_and_credit": "第194页印作大于号，并另提全等情形。Davoodi 等人的猜想一点二明确给出允许重复的现代版本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一叶纤维恰有两个顶点和一条边，等大的星仍由不同索引区分。",
+      "clause": "star-forest-construction",
+      "conclusion": "同一纤维中，仅相异的中心和叶相邻，得到所需星图的顶点不交并。",
+      "definitions": "纤维的零顶点是中心，其余顶点是叶。不同索引的纤维之间没有边。",
+      "dependencies": "Mathlib 的 fromRel 排除自环并对称化，给定关系本身已经对称。",
+      "hypotheses": "每项叶数为正，故所生成的每个分量至少有一条中心叶边。",
+      "nonvacuity": "对每个合法分量都存在中心和至少一个叶，星森林可直接构造。",
+      "quantifiers": "每侧用同一构造，对该侧的每个分量索引生成独立的顶点纤维。",
+      "scope_and_credit": "原刊印本第187至188页的星和不交副本约定与第194页的两个并集相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "定义允许空宿主与孤立顶点，正叶数和正长度保证空边宿主不能强制目标。",
+      "clause": "finite-host-minimum",
+      "conclusion": "非空自然数集合的下确界为可取得的最小元，所以左侧精确表示最少边数。",
+      "definitions": "集合元素是宿主的边集基数。所有有限宿主都可用有限序号重新标号。",
+      "dependencies": "用有限图重标号保留边数和强制性质。自然数下确界取最小值需要所述非空性。",
+      "hypotheses": "边数只统计无向无环的简单图边，强制性质通过同一宿主的染色条件筛选。",
+      "nonvacuity": "取每条反对角线一颗最大值大小的独立星，在当前两索引的和处必能推进一色，故存在有限强制宿主。",
+      "quantifiers": "边数集合对所有自然数阶数和所有该阶有限简单宿主图取存在量化。",
+      "scope_and_credit": "原刊第187页引言分别定义有限简单图、染色箭头和按边数取极小的量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "红图可为空图或整个宿主，故一色没有任何边的两种染色都覆盖。",
+      "clause": "red-blue-forcing",
+      "conclusion": "红色一侧固定为第一片森林，蓝色一侧固定为第二片森林，或为通常的析取。",
+      "definitions": "任意红边子集对应唯一的同顶点红图，宿主中其余边组成蓝图。",
+      "dependencies": "简单图的差按邻接取相对补集，保留原顶点类型并恰好划分宿主边。",
+      "hypotheses": "R ≤ H 限制红边属于宿主。两种颜色的副本都在同一宿主内取。",
+      "nonvacuity": "单边对单边时取一条宿主边，无论染成哪一色均得到对应副本。",
+      "quantifiers": "对每个宿主内的红边子图全称量化，并在每种染色中要求至少一个颜色对应副本。",
+      "scope_and_credit": "原刊第187页箭头定义将红色对应第一个参数、蓝色对应第二个参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两边顶点标号均允许任取。三角形内仍可选出一个两叶星的普通副本。",
+      "clause": "ordinary-copy",
+      "conclusion": "叶间或不同星分量之间的额外宿主边可在取普通子图时省去。",
+      "definitions": "IsContained 给出保持邻接的单射，因此匹配上的非边不必由宿主保持。",
+      "dependencies": "SimpleGraph.IsContained 使用单射图同态。Sigma 分量编码保证顶点纤维互不重叠。",
+      "hypotheses": "单射同时作用于森林的全部顶点，保证同一颜色各星不能共享顶点。",
+      "nonvacuity": "恒等映射使每个星森林包含自身，额外边并不破坏原有副本。",
+      "quantifiers": "每个析取支要求存在一个从该颜色所需森林到该颜色子图的单射。",
+      "scope_and_credit": "原刊第187页的图副本与 Liu 第3页普通子图的明文释义相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两侧长度都为一时，和式仅含第二对角线的一项，给出两单星的已知式。",
+      "clause": "exact-edge-sum",
+      "conclusion": "结论同时要求存在达到该边数的宿主和所有强制宿主至少有这么多边。",
+      "definitions": "Finset.Icc 包含端点二和两侧长度之和，恰含两侧长度和减一项。",
+      "dependencies": "有限自然数求和和非空宿主最小值共同把等式固定为边数的精确结论。",
+      "hypotheses": "两侧长度为正保证总长度至少为二，所以和式至少含一项。",
+      "nonvacuity": "两侧分别取常值叶数时，各项同为两叶数之和减一，恢复原刊定理一。",
+      "quantifiers": "在任意合法长度和叶数列下要求同一个等式，和式指标逐个遍历两闭端点间的整数。",
+      "scope_and_credit": "原刊第194页首问给出精确等式，后续两份书面证明和三条 Lean 引文均覆盖两向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首条对角线仅取首项与首项，末条只取末项与末项，重复叶数不会合并分量。",
+      "clause": "diagonal-maximum",
+      "conclusion": "每个参与求和的上确界是该反对角线上的实际最大值，允许多对索引并列。",
+      "definitions": "对筛出的有限集中各项的叶数相加减一，再取自然数格中的上确界。",
+      "dependencies": "Fin 的索引值从零开始，两侧各加一后与冻结稿一基写法一致。有限非空集的 sup 即最大值。",
+      "hypotheses": "两侧叶数至少为一，故自然数减一与整数式相同，且每个候选项至少为一。",
+      "nonvacuity": "对区间内任意指标，取第一索引为一与指标减右长的较大值，第二索引取差值，即得合法索引对。",
+      "quantifiers": "每条对角线枚举两侧所有合法索引对，且只保留一基索引和等于当前指标的项。",
+      "scope_and_credit": "原刊第194页及现代 Erdős 561 的求和指标和被最大化的量完全对应。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6be86318baf3a3a2468f7adcd32b270c65d88b575e8bcecc67bd2c439b6b4acf",
+  "repository": "lean4human/L4H-20261215-075242-3368-SizeRamseyNumberOfTwoStarForests",
+  "reviewer_operation": "site-review-FGfUTzTUTDGwsZCOAYtiypLWln0-vwVgSTsRq6p0zuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第187页确定有限简单图上的非对称染色箭头与边数最小值，第188页给出两侧各自等大的定理一，第194页第一问给出各条反对角线最大值之和的精确等式。印本显示严格递减的叶数列，随后讨论各侧常值。Davoodi 等人的猜想一点二和现代 Erdős 561 明确支持本次冻结使用的正整数非增表述。冻结 Lean 包含其中每个实质条件。红边子图及其相对补集穷尽二色着色，单射给出普通子图，有限强制宿主可由每条反对角线一颗星构造，因此自然数下确界为真正最小值。Liu 和 Wijaya 的书面结果以及三处固定 Lean 声明皆针对完整现代命题。",
+  "source_digest": "2ca9a4f9476cca736f4b0478a34813117dc8fb1f716bf4951d6f6bc782325531",
+  "target_id": "proposition"
+}
